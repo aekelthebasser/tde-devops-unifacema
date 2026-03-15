@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TDE DevOps - UNIFACEMA</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 50px auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+        }
+        .container {
+            background: rgba(255,255,255,0.1);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+        .status {
+            margin-top: 30px;
+            padding: 20px;
+            background: rgba(255,255,255,0.2);
+            border-radius: 5px;
+        }
+        button {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            margin-top: 20px;
+        }
+        button:hover {
+            background: #f0f0f0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>TDE DevOps - UNIFACEMA</h1>
+        <h2>Ambiente de Microserviços Conteinerizado</h2>
+        
+        <div class="status">
+            <h3>Status dos Serviços:</h3>
+            <p id="api-status">⏳ Verificando API...</p>
+            <p id="db-status">⏳ Verificando Banco de Dados...</p>
+        </div>
+
+        <button onclick="testarConexoes()">Testar Conexões</button>
+    </div>
+
+    <script>
+        async function testarConexoes() {
+            // Testar API
+            try {
+                const apiRes = await fetch('/api/health');
+                const apiData = await apiRes.json();
+                document.getElementById('api-status').innerHTML = '✅ API: ' + apiData.message;
+            } catch (error) {
+                document.getElementById('api-status').innerHTML = '❌ API: Não disponível';
+            }
+
+            // Testar Banco
+            try {
+                const dbRes = await fetch('/api/db-test');
+                const dbData = await dbRes.json();
+                document.getElementById('db-status').innerHTML = '✅ Banco: ' + dbData.message;
+            } catch (error) {
+                document.getElementById('db-status').innerHTML = '❌ Banco: Não disponível';
+            }
+        }
+
+        // Testar ao carregar a página
+        testarConexoes();
+    </script>
+</body>
+</html>
