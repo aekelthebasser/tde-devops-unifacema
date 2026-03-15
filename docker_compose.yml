@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # 1. Banco de Dados
+  database:
+    image: postgres:15-alpine
+    container_name: tde_database
+    environment:
+      POSTGRES_DB: tde_devops
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    networks:
+      - tde_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  # 2. API Node.js
+  api:
+    build: ./api
+    container_name: tde_api
+    environment:
+      DB_USER: postgres
+      DB_HOST: database
+      DB_NAME: tde_devops
+      DB_PASSWORD: postgres
+      DB_PORT: 5432
+      PORT: 3000
+    ports:
+      - "3000:3000"
+    networks:
+      - tde_network
+    depends_on:
+      database:
+        condition: service_healthy
+    volumes:
+      - ./api:/app
+      - /app/node_modules
+
+  # 3. Servidor Web (Nginx)
+  web:
+    image: nginx:alpine
+    container_name: tde_web
+    volumes:
+      - ./web:/usr/share/nginx/html
+    ports:
+      - "80:80"
+    networks:
+      - tde_network
+    depends_on:
+      - api
+
+networks:
+  tde_network:
+    driver: bridge
+
+volumes:
+  postgres_data:

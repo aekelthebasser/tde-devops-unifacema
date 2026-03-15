@@ -1,0 +1,29 @@
+# Dependências
+node_modules/
+npm-debug.log
+package-lock.json
+yarn.lock
+yarn-error.log
+
+# Docker
+*.pid
+docker-compose.override.yml
+.dockerignore
+
+# Sistema
+.DS_Store
+.env
+*.log
+*.tmp
+*.swp
+*.swo
+*~
+
+# Editor
+.vscode/
+.idea/
+*.code-workspace
+
+# Banco de dados (não versionar dados locais)
+*.db
+*.sqlite
