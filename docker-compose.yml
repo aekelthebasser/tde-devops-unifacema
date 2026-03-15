@@ -49,6 +49,7 @@ services:
     container_name: tde_web
     volumes:
       - ./web:/usr/share/nginx/html
+      - ./nginx/conf.d:/etc/nginx/conf.d
     ports:
       - "80:80"
     networks:
